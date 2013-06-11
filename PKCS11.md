@@ -34,4 +34,9 @@ Supports all types of sessions, but does not support session notifications with 
 Close a single session.
 #### C_CloseAllSessions
 Close all sessions.
-
+#### C_GetSessionInfo
+Get information about a specific session.
+#### C_GetOperationState
+Not supported
+#### C_SetOperationState
+Not supported
