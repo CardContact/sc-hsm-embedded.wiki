@@ -19,7 +19,17 @@ Return information about a slot identified by it's slot id.
 #### C_GetTokenInfo
 Return information about a token inserted into a slot.
 #### C_GetMechanismList
-Return list of mechanisms supported by token
+Return list of mechanisms supported by token.
+The SmartCard-HSM supports
+* CKM_RSA_X_509
+* CKM_RSA_PKCS
+* CKM_SHA1_RSA_PKCS
+* CKM_SHA256_RSA_PKCS
+* CKM_SHA1_RSA_PKCS_PSS
+* CKM_SHA256_RSA_PKCS_PSS
+* CKM_ECDSA
+* CKM_ECDSA_SHA1
+with RSA key sizes 1024,1536 and 2048 as well as ECDSA key sizes 196,224,256 and 320 bits.
 #### C_GetMechanismInfo
 Return information about a specific mechanism
 #### C_InitToken
