@@ -12,5 +12,8 @@ Terminate module and free allocated resources
 Obtain information about the module
 #### C_GetFunctionList
 Get list of exported module functions
+#### C_GetSlotList
+Return the current list of slots, which may grow when new token or readers are attached to the system.
+
 
 
