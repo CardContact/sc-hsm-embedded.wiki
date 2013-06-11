@@ -16,6 +16,7 @@ Get list of exported module functions
 Return the current list of slots, which may grow when new token or readers are attached to the system.
 #### C_GetSlotInfo
 Return information about a slot identified by it's slot id.
-
+#### C_GetTokenInfo
+Return information about a token inserted into a slot.
 
 
