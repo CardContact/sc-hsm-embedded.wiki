@@ -28,5 +28,6 @@ Implemented, but does not provide any functionality
 Implemented, but does not provide any functionality
 #### C_SetPIN
 Implemented, but does not provide any functionality
-
+#### C_OpenSession
+Supports all types of sessions, but does not support session notifications with arguments pApplication and Notify.
 
