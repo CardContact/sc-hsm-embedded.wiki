@@ -40,3 +40,5 @@ Get information about a specific session.
 Not supported
 #### C_SetOperationState
 Not supported
+#### C_Login
+Login as user (CKU_USER) or security officer (CKU_SO). Login with CKU_SO is supported but does not verify the provided code against the initialization code of the SmartCard-HSM.
