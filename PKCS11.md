@@ -24,5 +24,9 @@ Return list of mechanisms supported by token
 Return information about a specific mechanism
 #### C_InitToken
 Implemented, but does not provide any functionality
+#### C_InitPIN
+Implemented, but does not provide any functionality
+#### C_SetPIN
+Implemented, but does not provide any functionality
 
 
