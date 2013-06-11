@@ -53,3 +53,5 @@ Not supported
 Not supported
 #### C_Login
 Login as user (CKU_USER) or security officer (CKU_SO). Login with CKU_SO is supported but does not verify the provided code against the initialization code of the SmartCard-HSM.
+#### C_Logout
+Logout user or security officer
