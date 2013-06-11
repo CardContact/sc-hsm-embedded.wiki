@@ -18,5 +18,9 @@ Return the current list of slots, which may grow when new token or readers are a
 Return information about a slot identified by it's slot id.
 #### C_GetTokenInfo
 Return information about a token inserted into a slot.
+#### C_GetMechanismList
+Return list of mechanisms supported by token
+#### C_GetMechanismInfo
+Return information about a specific mechanism
 
 
