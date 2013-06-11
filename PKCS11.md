@@ -29,6 +29,7 @@ The SmartCard-HSM supports
 * CKM_SHA256_RSA_PKCS_PSS
 * CKM_ECDSA
 * CKM_ECDSA_SHA1
+
 with RSA key sizes 1024,1536 and 2048 as well as ECDSA key sizes 196,224,256 and 320 bits.
 #### C_GetMechanismInfo
 Return information about a specific mechanism
