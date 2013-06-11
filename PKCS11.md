@@ -10,5 +10,7 @@ C_Initialize does not evaluate a passed CK_C_INITIALIZE_ARGS argument.
 Terminate module and free allocated resources
 #### C_GetInfo
 Obtain information about the module
+#### C_GetFunctionList
+Get list of exported module functions
 
 
