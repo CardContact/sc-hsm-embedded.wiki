@@ -22,5 +22,7 @@ Return information about a token inserted into a slot.
 Return list of mechanisms supported by token
 #### C_GetMechanismInfo
 Return information about a specific mechanism
+#### C_InitToken
+Implemented, but does not provide any functionality
 
 
