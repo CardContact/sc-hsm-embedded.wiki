@@ -82,9 +82,9 @@ Not supported
 #### C_EncryptFinal
 Not supported
 #### C_DecryptInit
-Not supported
+Initialize decrypt operation with SmartCard-HSM and RSA key
 #### C_Decrypt
-Not supported
+Decrypt RSA block and check padding
 #### C_DecryptUpdate
 Not supported
 #### C_DecryptFinal
@@ -100,13 +100,13 @@ Not supported
 #### C_DigestFinal
 Not supported
 #### C_SignInit
-Not supported
+Initialize signing operation with SmartCard-HSM
 #### C_Sign
-Not supported
+Sign a single data block
 #### C_SignUpdate
-Not supported
+Update internal buffer storing signature input
 #### C_SignFinal
-Not supported
+Create signature from data collected with C_SignUpdate
 #### C_SignRecoverInit
 Not supported
 #### C_SignRecover
