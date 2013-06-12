@@ -2,6 +2,11 @@
 
 The PKCS#11 Module implements read/only access to keys and certificates stored on a SmartCard-HSM.
 
+### Functions not (yet) implemented
+* CA certificates are not made available at the PKCS#11 interface
+* Data objects are not made available at the PKCS#11 interface
+* Public key objects are not created
+
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
 #### C_Initialize
