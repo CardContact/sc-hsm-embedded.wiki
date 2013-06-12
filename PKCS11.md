@@ -55,3 +55,21 @@ Not supported
 Login as user (CKU_USER) or security officer (CKU_SO). Login with CKU_SO is supported but does not verify the provided code against the initialization code of the SmartCard-HSM.
 #### C_Logout
 Logout user or security officer
+#### C_CreateObject
+Implemented, but only supports session data objects
+#### C_CopyObject
+Not supported
+#### C_DestroyObject
+Implemented, but only support session data objects
+#### C_GetObjectSize
+Returns the total amount of memory required by encoding all object attributes
+#### C_GetAttributeValue
+Return one or more object attributes
+#### C_SetAttributeValue
+Implemented as template, but only supports session data objects
+#### C_FindObjectsInit
+Initialize an object search
+#### C_FindObjects
+Return all or a part of the search result
+#### C_FindObjects
+Complete a search operation freeing all allocated resources
