@@ -2,7 +2,7 @@
 
 The PKCS#11 Module implements read/only access to keys and certificates stored on a SmartCard-HSM.
 
-This module is somewhat smaller than the full implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+This module is somewhat smaller than the full implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
 ### Functions not (yet) implemented
 * CA certificates are not made available at the PKCS#11 interface
