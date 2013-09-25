@@ -7,8 +7,8 @@ This module is somewhat smaller than the full implementation in [OpenSC](https:/
 ### Functions not (yet) implemented
 * CA certificates are not made available at the PKCS#11 interface
 * Data objects are not made available at the PKCS#11 interface
-* Public key objects are not created (Available in STARCOS branch)
-* The library is not thread-safe and does not provide any resource locking when creating sessions (Available in STARCOS branch)
+* Public key objects are not created (Available in starcos branch)
+* The library is not thread-safe and does not provide any resource locking when creating sessions (Available in starcos branch)
 
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
