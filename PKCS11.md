@@ -25,16 +25,17 @@ Slots are dynamically allocated when a card supporting multiple PINs is inserted
 The PKCS11_PREALLOCATE_VIRTUAL_SLOTS environment variable can be set to either 1 or 2 defining the number of additional virtual slots created for each card reader in the system.
 
 #### PKCS11_READER_FILTER
-This environment variable allows to define a filter effectively selecting only a subset of the card readers installed in the system.
+This environment variable allows to define a filter, effectively selecting only a subset of the card readers installed in the system.
 
-The filter may contain '?' (match any character) and '*' (non-greedy match any character) wildcards.
+The filter may contain '?' (match a single character) and '*' (non-greedy match any character) wildcards.
 
 Examples
 * "ACME Card *" - match all card reader starting with "ACME Card "
 * "\*Card\*" - match all card reader that have a "Card" in their name
 
 ### PKCS#11 Interface
-The following functions are implemented at the PKCS#11 interface
+The following functions are implemented at the PKCS#11 interface according to version 2.20 of the PKCS#11 specifications. The interface is compatible with popular PKCS#11 aware applications like Firefox, Thunderbird, Acrobat Reader, OpenOffice/LibreOffice, OpenVPN and Truecrypt.
+
 #### C_Initialize
 Initialize PKCS#11 module
 #### C_Finalize
