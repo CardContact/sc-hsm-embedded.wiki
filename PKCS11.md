@@ -1,20 +1,20 @@
 # PKCS#11 Module Specification
 
-The PKCS#11 Module implements read/only access to keys and certificates stored on a SmartCard-HSM or STARCOS based electronic signature cards, in particular
+The PKCS#11 module implements read/only access to keys and certificates stored on a SmartCard-HSM or on STARCOS based electronic signature cards, in particular
 
-* the new signature card from the Bundesnotarkammer (Starcos 3.5)
-* the D-TRUST card 3.0 (Starcos 3.4)
-* the current Signtrust/Bundesnotarkammer card (Starcos 3.2)
-* the new Signtrust card (Starcos 3.5)
+* the new signature card from the Bundesnotarkammer (2014, Starcos 3.5)
+* the D-TRUST card 3.0 (2011, Starcos 3.4)
+* the current Signtrust/Bundesnotarkammer card (2009, Starcos 3.2)
+* the new Signtrust card (2014, Starcos 3.5)
 
-The PKCS#11 module support QES and AES operation in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
+The PKCS#11 module support QES and AES operations in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
 
-For a SmartCard-HSM this module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+For a SmartCard-HSM this read/only module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
 #### C_Initialize
-C_Initialize does not evaluate a passed CK_C_INITIALIZE_ARGS argument.
+Initialize PKCS#11 module
 #### C_Finalize
 Terminate module and free allocated resources
 #### C_GetInfo
@@ -40,6 +40,8 @@ The SmartCard-HSM supports
 * CKM_ECDSA_SHA1 (Sign)
 
 with RSA key sizes 1024,1536 and 2048 as well as ECDSA key sizes 196,224,256 and 320 bits.
+
+STARCOS cards implemented different mechanisms based on the card profile. See the relevant source module for details.
 #### C_GetMechanismInfo
 Return information about a specific mechanism
 #### C_InitToken
