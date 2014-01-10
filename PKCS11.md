@@ -7,9 +7,31 @@ The PKCS#11 module implements read/only access to keys and certificates stored o
 * the current Signtrust/Bundesnotarkammer card (2009, Starcos 3.2)
 * the new Signtrust card (2014, Starcos 3.5)
 
-The PKCS#11 module support QES and AES operations in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
+The PKCS#11 module support QES and AES operations with STARCOS cards in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
 
 For a SmartCard-HSM this read/only module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+
+### Configuration
+The PKCS#11 module can be configured using environment variables:
+
+#### PKCS11_IGNORE_PINPAD
+If this environment variable is set to any value, then a class 3 PIN pad is ignored and CKF_PROTECTED_AUTHENTICATION_PATH is not indicated to the client.
+
+#### PKCS11_PREALLOCATE_VIRTUAL_SLOTS
+The PKCS#11 module allocates a slot for each PIN on the card. For a signature card with user PIN and two QES PINs, three slots are allocated.
+
+Slots are dynamically allocated when a card supporting multiple PINs is inserted. On Firefox this may cause problems as the FRIENDLY flag that prevent unnecessary PIN requests is not honoured for dynamically created slots.
+
+The PKCS11_PREALLOCATE_VIRTUAL_SLOTS environment variable can be set to either 1 or 2 defining the number of additional virtual slots created for each card reader in the system.
+
+#### PKCS11_READER_FILTER
+This environment variable allows to define a filter effectively selecting only a subset of the card readers installed in the system.
+
+The filter may contain '?' (match any character) and '*' (non-greedy match any character) wildcards.
+
+Examples
+* "ACME Card *" - match all card reader starting with "ACME Card "
+* "*Card*" - match all card reader that have a "Card" in their name
 
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
@@ -47,9 +69,9 @@ Return information about a specific mechanism
 #### C_InitToken
 Implemented, but does not provide any functionality
 #### C_InitPIN
-Implemented, but does not provide any functionality
+Reset retry counter and set PIN in SO session.
 #### C_SetPIN
-Implemented, but does not provide any functionality
+Change User PIN or SO PIN
 #### C_OpenSession
 Supports all types of sessions, but does not support session notifications with arguments pApplication and Notify.
 #### C_CloseSession
