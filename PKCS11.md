@@ -1,14 +1,15 @@
 # PKCS#11 Module Specification
 
-The PKCS#11 Module implements read/only access to keys and certificates stored on a SmartCard-HSM.
+The PKCS#11 Module implements read/only access to keys and certificates stored on a SmartCard-HSM or STARCOS based electronic signature cards, in particular
 
-This module is somewhat smaller than the full implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+* the new signature card from the Bundesnotarkammer (Starcos 3.5)
+* the D-TRUST card 3.0 (Starcos 3.4)
+* the current Signtrust/Bundesnotarkammer card (Starcos 3.2)
+* the new Signtrust card (Starcos 3.5)
 
-### Functions not (yet) implemented
-* CA certificates are not made available at the PKCS#11 interface
-* Data objects are not made available at the PKCS#11 interface
-* Public key objects are not created (Available in starcos branch)
-* The library is not thread-safe and does not provide any resource locking when creating sessions (Available in starcos branch)
+The PKCS#11 module support QES and AES operation in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
+
+For a SmartCard-HSM this module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
