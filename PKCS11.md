@@ -2,12 +2,12 @@
 
 The PKCS#11 module implements read/only access to keys and certificates stored on a SmartCard-HSM or on STARCOS based electronic signature cards, in particular
 
-* the new signature card from the Bundesnotarkammer (2014, Starcos 3.5)
-* the D-TRUST card 3.0 (2011, Starcos 3.4)
-* the current Signtrust/Bundesnotarkammer card (2009, Starcos 3.2)
-* the new Signtrust card (2014, Starcos 3.5)
+* the new signature card from the Bundesnotarkammer (2014, Starcos 3.5),
+* the D-TRUST card 3.0 (2011, Starcos 3.4),
+* the current Signtrust/Bundesnotarkammer card (2009, Starcos 3.2) and
+* the new Signtrust card (2014, Starcos 3.5).
 
-The PKCS#11 module supports qualified electronic signature, advanced electronic signature and decryption operations with STARCOS cards in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
+The PKCS#11 module supports qualified electronic signatures, advanced electronic signatures and decryption operations with STARCOS cards in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
 
 For a SmartCard-HSM this read/only module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
@@ -31,7 +31,7 @@ The filter may contain '?' (match any character) and '*' (non-greedy match any c
 
 Examples
 * "ACME Card *" - match all card reader starting with "ACME Card "
-* "*Card*" - match all card reader that have a "Card" in their name
+* "\*Card\*" - match all card reader that have a "Card" in their name
 
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface
