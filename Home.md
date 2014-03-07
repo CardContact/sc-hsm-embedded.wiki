@@ -6,4 +6,4 @@ This wiki contains information and additional details about the supported interf
 
 [PKCS11](wiki/PKCS11)
 
-An installer for Windows 32/64 can be downloaded [here](http://www.cardcontact.de/download/sc-hsm-pkcs11.msi.zip). Please follow the included README.txt.
+An installer for Windows 32/64 can be downloaded [here](http://www.cardcontact.de/download/sc-hsm-starterkit.zip). Please follow the included README.txt.
