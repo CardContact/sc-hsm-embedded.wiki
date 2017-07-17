@@ -1,6 +1,6 @@
 # PKCS#11 Module Specification
 
-The PKCS#11 module implements read/only access to keys and certificates stored on a SmartCard-HSM or on STARCOS based electronic signature cards, in particular
+The PKCS#11 module implements access to keys and certificates stored on a SmartCard-HSM or on STARCOS based electronic signature cards, in particular
 
 * the new signature card from the Bundesnotarkammer (2014, Starcos 3.5),
 * the D-TRUST card 3.0 (2011, Starcos 3.4),
@@ -10,9 +10,9 @@ The PKCS#11 module implements read/only access to keys and certificates stored o
 
 The PKCS#11 module supports qualified electronic signatures, advanced electronic signatures and decryption operations with STARCOS cards in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
 
+In combination with the SmartCard-HSM, then module support key generation and writing certificates. The module supports X.509 and Card Verifiable Certificates (CVC) as defined in TR-03110.
 
-
-For a SmartCard-HSM this read/only module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). If you also want to generate keys or write objects via PKCS#11, then use the OpenSC version. Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+For a SmartCard-HSM this module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
 ### Configuration
 The PKCS#11 module can be configured using environment variables:
@@ -64,6 +64,8 @@ The SmartCard-HSM supports
 * CKM_SHA256_RSA_PKCS_PSS (Sign)
 * CKM_ECDSA (Sign)
 * CKM_ECDSA_SHA1 (Sign)
+* CKM_RSA_PKCS_KEY_PAIR_GEN (Keygen)
+* CKM_EC_KEY_PAIR_GEN (Keygen)
 
 with RSA key sizes 1024,1536 and 2048 as well as ECDSA key sizes 196,224,256 and 320 bits.
 
@@ -93,17 +95,18 @@ Login as user (CKU_USER) or security officer (CKU_SO). Login with CKU_SO is supp
 #### C_Logout
 Logout user or security officer
 #### C_CreateObject
-Implemented, but only supports session data objects
+Supports creating EE and CA certificate objects on the token and on a per-session basis. The per-session creation of
+certificates can be used to decode CVC certificates without implementing a separate parser in the application.
 #### C_CopyObject
 Not supported
 #### C_DestroyObject
-Implemented, but only support session data objects
+Supports deleting keys and certificates on a SmartCard-HSM. No supported on STARCOS cards.
 #### C_GetObjectSize
 Returns the total amount of memory required by encoding all object attributes
 #### C_GetAttributeValue
 Return one or more object attributes
 #### C_SetAttributeValue
-Implemented as template, but only supports session data objects
+Allows changing the CKA_ID and CKA_LABEL attribute of keys and certificates.
 #### C_FindObjectsInit
 Initialize an object search
 #### C_FindObjects
@@ -171,7 +174,7 @@ Not supported
 #### C_GenerateKey
 Not supported
 #### C_GenerateKeyPair
-Not supported
+Supported for RSA and ECC keys on a SmartCard-HSM.
 #### C_WrapKey
 Not supported
 #### C_UnwrapKey
@@ -181,8 +184,10 @@ Not supported
 #### C_SeedRandom
 Not supported
 #### C_GenerateRandom
-Not supported
+Supported to obtain randomness from the smart card.
 #### C_GetFunctionStatus
 Not supported
+#### C_WaitForSlotEvent
+Supported to wait for changing slots, i.e. added slots, inserted or removed cards.
 #### C_CancelFunction
-Not supported
+Supported to cancel a pending C_WaitForSlotEvent.
