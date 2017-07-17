@@ -36,6 +36,16 @@ Examples
 * "ACME Card *" - match all card reader starting with "ACME Card "
 * "\*Card\*" - match all card reader that have a "Card" in their name
 
+### Troubleshooting
+The PKCS#11 module is available as a release and debug version. The debug version can write a detailed log about
+it's internal control flow and states. The log is written to /var/tmp/sc-hsm-embedded if that directory exists.
+
+Starting with version 2.10, the log is written to a user directory, if the application is started by a user. System processes still use /var/tmp/sc-hsm-embedded.
+
+On Windows the log file is written to %HOMEDIR%/appdata/LocalLow/sc-hsm-embedded if this directory exists. On Linux the log file is written to %HOME%/tmp/sc-hsm-embedded. appdata is a hidden directory on Windows and only visible if hidden directories are enabled in Windows Explorer.
+
+The log file contains the id of the process that attached the DLL/shared object. Each log line contains the thread id acting at the interface.
+
 ### PKCS#11 Interface
 The following functions are implemented at the PKCS#11 interface according to version 2.20 of the PKCS#11 specifications. The interface is compatible with popular PKCS#11 aware applications like Firefox, Thunderbird, Acrobat Reader, OpenOffice/LibreOffice, OpenVPN and Truecrypt.
 
