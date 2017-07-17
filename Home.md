@@ -10,10 +10,10 @@ STARCOS signature cards, in particular
 
 While the module was initially developed for embedded systems, it can also be used on Linux, Windows and MacOSX systems. This wiki contains information and additional details about the supported interfaces of the sc-hsm-embedded library.
 
-[CT-API](wiki/CT-API)
+[PKCS11](wiki/PKCS11) - Crypto interface for Windows, Linux, MacOSX and embedded systems
 
-[PKCS11](wiki/PKCS11)
+[CSP-Minidriver](wiki/minidriver) - Crypto interface for Windows 7, 8 and 10 applications
 
-[CSP-Minidriver](wiki/minidriver)
+[CT-API](wiki/CT-API) - Low-Level APDU Interface for embedded systems
 
 An installer for Windows 32/64 can be downloaded [here](http://www.cardcontact.de/download/sc-hsm-starterkit.zip). Please follow the included README.txt.
