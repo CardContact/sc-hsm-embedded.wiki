@@ -5,8 +5,7 @@ The PKCS#11 module implements access to keys and certificates stored on a SmartC
 * the new signature card from the Bundesnotarkammer (2014, Starcos 3.5),
 * the D-TRUST card 3.0 (2011, Starcos 3.4),
 * the current Signtrust/Bundesnotarkammer card (2009, Starcos 3.2) and
-* the new Signtrust card (2014, Starcos 3.5).
-* the new DGN HBA (2014, Starcos 3.5)
+* the new DGN HBA (2014, Starcos 3.5).
 
 The PKCS#11 module supports qualified electronic signatures, advanced electronic signatures and decryption operations with STARCOS cards in single PIN, double PIN, single-sign and multi-sign configurations. QES keys are made available with the CKA_ALWAYS_AUTHENTICATE attribute in the single-sign configuration.
 
@@ -79,6 +78,15 @@ The SmartCard-HSM supports
 
 with RSA key sizes 1024,1536 and 2048 as well as ECDSA key sizes 196,224,256 and 320 bits.
 
+Four vendor mechanisms are defined
+
+* CKM_SC_HSM_PSS_SHA1 - Hash provided by application, PSS padding with MGF1 and SHA-1 by the device
+* CKM_SC_HSM_PSS_SHA256 - Hash provided by application, PSS padding with MGF1 and SHA-256 by the device
+* CKM_SC_HSM_ECDSA_SHA224 - Hash with SHA-224 and ECDSA in the device
+* CKM_SC_HSM_ECDSA_SHA256 - Hash with SHA-256 and ECDSA in the device
+
+Vendor defined mechanisms are declared in sc-hsm/sc-hsm-pkcs11.h.
+
 STARCOS cards implemented different mechanisms based on the card profile. See the relevant source module for details.
 #### C_GetMechanismInfo
 Return information about a specific mechanism
@@ -124,31 +132,31 @@ Return all or a part of the search result
 #### C_FindObjects
 Complete a search operation freeing all allocated resources
 #### C_EncryptInit
-Not supported
+Initialize encrypt operation using a RSA public key on the device
 #### C_Encrypt
-Not supported
+Encrypt a plain test using RSA public key
 #### C_EncryptUpdate
-Not supported
+Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_EncryptFinal
-Not supported
+Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_DecryptInit
 Initialize decrypt operation with SmartCard-HSM and RSA key
 #### C_Decrypt
 Decrypt RSA block and check padding
 #### C_DecryptUpdate
-Not supported
+Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_DecryptFinal
-Not supported
+Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_DigestInit
-Not supported
+Supported for CKA_SHA_1, CKM_SHA224, CKM_SHA256, CKM_SHA384 and CKM_SHA512
 #### C_Digest
-Not supported
+Supported
 #### C_DigestUpdate
-Not supported
+Supported
 #### C_DigestKey
 Not supported
 #### C_DigestFinal
-Not supported
+Supported
 #### C_SignInit
 Initialize signing operation with SmartCard-HSM
 #### C_Sign
@@ -162,13 +170,13 @@ Not supported
 #### C_SignRecover
 Not supported
 #### C_VerifyInit
-Not supported
+Initialize verification of RSA or ECDSA signature
 #### C_Verify
-Not supported
+Verify RSA or ECDSA signature with public key on device
 #### C_VerifyUpdate
-Not supported
+Partial message, collected internally to a full message presented to C_Verify.
 #### C_VerifyFinal
-Not supported
+Partial message, collected internally to a full message presented to C_Verify.
 #### C_VerifyRecoverInit
 Not supported
 #### C_VerifyRecover
