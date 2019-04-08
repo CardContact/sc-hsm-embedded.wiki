@@ -37,9 +37,9 @@ Examples
 
 ### Troubleshooting
 The PKCS#11 module is available as a release and debug version. The debug version can write a detailed log about
-it's internal control flow and states. The log is written to /var/tmp/sc-hsm-embedded if that directory exists.
+it's internal control flow and states. The log is written to /var/tmp/sc-hsm-embedded, if that directory exists.
 
-Starting with version 2.10, the log is written to a user directory, if the application is started by a user. System processes still use /var/tmp/sc-hsm-embedded.
+Starting with version 2.10, the log is written to a user directory ($HOME/tmp/sc-hsm-embedded), if the application is started by a user. System processes still use /var/tmp/sc-hsm-embedded.
 
 On Windows the log file is written to %HOMEDIR%/appdata/LocalLow/sc-hsm-embedded if this directory exists. On Linux the log file is written to %HOME%/tmp/sc-hsm-embedded. appdata is a hidden directory on Windows and only visible if hidden directories are enabled in Windows Explorer.
 
