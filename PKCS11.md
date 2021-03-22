@@ -64,17 +64,20 @@ Return information about a slot identified by it's slot id.
 Return information about a token inserted into a slot.
 #### C_GetMechanismList
 Return list of mechanisms supported by token.
-The SmartCard-HSM supports
-* CKM_RSA_X_509 (Sign+Decrypt)
-* CKM_RSA_PKCS (Sign+Decrypt)
-* CKM_SHA1_RSA_PKCS (Sign)
-* CKM_SHA256_RSA_PKCS (Sign)
-* CKM_SHA1_RSA_PKCS_PSS (Sign)
-* CKM_SHA256_RSA_PKCS_PSS (Sign)
-* CKM_ECDSA (Sign)
-* CKM_ECDSA_SHA1 (Sign)
+The module in combination with the SmartCard-HSM supports
+* CKM_RSA_X_509 (Sign,Verify,Encrypt,Decrypt)
+* CKM_RSA_PKCS (Sign,Verify,Encrypt,Decrypt)
+* CKM_RSA_PKCS_PSS (Sign,Verify)
+* CKM_RSA_PKCS_OAEP (Encrypt,Decrypt)
+* CKM_SHA1_RSA_PKCS (Sign,Verify)
+* CKM_SHA256_RSA_PKCS (Sign,Verify)
+* CKM_SHA1_RSA_PKCS_PSS (Sign,Verify)
+* CKM_SHA256_RSA_PKCS_PSS (Sign,Verify)
+* CKM_ECDSA (Sign,Verify)
+* CKM_ECDSA_SHA1 (Sign,Verify)
 * CKM_RSA_PKCS_KEY_PAIR_GEN (Keygen)
 * CKM_EC_KEY_PAIR_GEN (Keygen)
+* CKM_AES_KEY_GEN (Keygen)
 
 with RSA key sizes 1024,1536,2048,3072 and 4096 as well as ECDSA key sizes 196,224,256,320,384,512 and 521 bits.
 AES keys with 128,192 and 256 are supported.
