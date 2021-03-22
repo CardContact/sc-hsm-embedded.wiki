@@ -11,7 +11,7 @@ The PKCS#11 module supports qualified electronic signatures, advanced electronic
 
 In combination with the SmartCard-HSM, then module support key generation and writing certificates. The module supports X.509 and Card Verifiable Certificates (CVC) as defined in TR-03110.
 
-For a SmartCard-HSM this module is somewhat smaller than the full PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
+For a SmartCard-HSM this module is somewhat smaller than the PKCS#11 implementation in [OpenSC](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM). Both use the same data structure on the SmartCard-HSM, so you can use a device with both variants.
 
 ### Configuration
 The PKCS#11 module can be configured using environment variables:
@@ -141,17 +141,17 @@ Return all or a part of the search result
 #### C_FindObjects
 Complete a search operation freeing all allocated resources
 #### C_EncryptInit
-Initialize encrypt operation using a RSA public key on the device
+Initialize encrypt operation using a RSA public key or AES key
 #### C_Encrypt
-Encrypt a plain test using RSA public key
+Encrypt a plain test using RSA public key or AES key
 #### C_EncryptUpdate
 Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_EncryptFinal
 Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_DecryptInit
-Initialize decrypt operation with SmartCard-HSM and RSA key
+Initialize decrypt operation with SmartCard-HSM and RSA or AES key
 #### C_Decrypt
-Decrypt RSA block and check padding
+Decrypt RSA block and check padding or decrypt using AES
 #### C_DecryptUpdate
 Partial message, collected internally to a full message presented to C_Encrypt.
 #### C_DecryptFinal
@@ -199,7 +199,7 @@ Not supported
 #### C_DecryptVerifyUpdate
 Not supported
 #### C_GenerateKey
-Not supported
+Supported for AES keys on a SmartCard-HSM
 #### C_GenerateKeyPair
 Supported for RSA and ECC keys on a SmartCard-HSM.
 #### C_WrapKey
