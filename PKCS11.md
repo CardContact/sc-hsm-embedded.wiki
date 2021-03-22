@@ -78,6 +78,11 @@ The module in combination with the SmartCard-HSM supports
 * CKM_RSA_PKCS_KEY_PAIR_GEN (Keygen)
 * CKM_EC_KEY_PAIR_GEN (Keygen)
 * CKM_AES_KEY_GEN (Keygen)
+* CKM_SHA_1
+* CKM_SHA224
+* CKM_SHA256
+* CKM_SHA384
+* CKM_SHA512
 
 with RSA key sizes 1024,1536,2048,3072 and 4096 as well as ECDSA key sizes 196,224,256,320,384,512 and 521 bits.
 AES keys with 128,192 and 256 are supported.
